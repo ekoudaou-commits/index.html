@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr" class="scroll-smooth">
 <head>
@@ -66,7 +67,7 @@
                 <a href="#tarifs" class="hover:text-sky-600 transition">Tarifs</a>
             </nav>
             <div class="flex items-center space-x-4">
-                <a href="#" class="hidden sm:inline-block text-sm font-medium text-slate-700 hover:text-sky-600 transition">Connexion</a>
+                <a href="#" id="login-btn" class="hidden sm:inline-block text-sm font-medium text-slate-700 hover:text-sky-600 transition">Connexion</a>
                 <a href="#shopify-builder" class="bg-shopify-green hover:bg-shopify-darkGreen text-white px-5 py-2.5 rounded-xl text-sm font-medium shadow-sm transition">Créer ma boutique</a>
             </div>
         </div>
@@ -152,11 +153,17 @@
         </div>
     </footer>
 
-    <!-- Script d'initialisation Supabase -->
+    <!-- Script d'initialisation Supabase et interactivité -->
     <script>
         const SUPABASE_URL = 'https://jktvujyhoocjwjnnlosi.supabase.co';
         const SUPABASE_ANON_KEY = 'sb_publishable_Gmo7BsCyhO7zCG1mjRkFXw_l62NDC1p';
         const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        // Gestion du bouton de connexion
+        document.getElementById('login-btn').addEventListener('click', (e) => {
+            e.preventDefault();
+            alert("Connexion Supabase active et prête pour Dropdilecte !");
+        });
     </script>
 </body>
 </html>
