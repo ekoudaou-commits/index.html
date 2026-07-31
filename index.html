@@ -155,17 +155,29 @@
 
     <!-- Script d'initialisation Supabase et interactivité -->
     <script>
-        const SUPABASE_URL = 'https://jktvujyhoocjwjnnlosi.supabase.co';
-        const SUPABASE_ANON_KEY = 'sb_publishable_Gmo7BsCyhO7zCG1mjRkFXw_l62NDC1p';
+    <!-- Script d'initialisation Supabase et interactivité -->
+<script>
+    const SUPABASE_URL = 'https://jktvujyhoocjwjnnlosi.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_Gmo7BsCyh07zCG1mj9kF1xw_l62NDC1p';
+    
+    try {
         const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    } catch (e) {
+        console.log("Erreur d'init Supabase : ", e);
+    }
 
-        // Gestion du bouton de connexion
-        document.getElementById('login-btn').addEventListener('click', (e) => {
-            e.preventDefault();
-            alert("Connexion Supabase active et prête pour Dropdilecte !");
-        });
-    </script>
+    window.addEventListener('DOMContentLoaded', () => {
+        const loginBtn = document.getElementById('login-btn');
+        if (loginBtn) {
+            loginBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                alert("Connexion Supabase active et prête pour Dropdilecte !");
+            });
+        }
+    });
+</script>
 </body>
 </html>
+
 
 
