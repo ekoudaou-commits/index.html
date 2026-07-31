@@ -1,10 +1,11 @@
-
 <!DOCTYPE html>
 <html lang="fr" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dropdilecte - Créez votre boutique e-commerce style Shopify & Troc intelligent</title>
+    <!-- Script client Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -32,7 +33,7 @@
     </script>
     <style>
         .dreamy-bg {
-            background: linear-gradient(135deg, rgba(240, 247, 255, 0.95) 0%, rgba(224, 239, 254, 0.7) 50%, rgba(186, 230, 253, 0.85) 100%);
+            background: linear-gradient(135deg, rgba(240, 247, 255, 0.95) 0%, rgba(224, 239, 254, 0.7) 50%, rgba(186, 230, 253, 0.4) 100%);
             position: relative;
             overflow: hidden;
         }
@@ -55,56 +56,52 @@
 
     <!-- HEADER / NAVIGATION -->
     <header class="sticky top-0 z-50 glass-card border-b border-iceBlue-200/60 shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-20">
             <div class="flex items-center space-x-3">
                 <span class="text-2xl font-black tracking-tight bg-gradient-to-r from-sky-600 via-indigo-600 to-shopify-green bg-clip-text text-transparent">Dropdilecte.</span>
-                <span class="hidden sm:inline-block text-xs bg-emerald-100 text-emerald-800 font-semibold px-2.5 py-0.5 rounded-full">Style Shopify Pro</span>
             </div>
             <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-600">
                 <a href="#accueil" class="hover:text-sky-600 transition">Accueil</a>
-                <a href="#shopify-builder" class="hover:text-sky-600 transition">Créateur de Boutique</a>
-                <a href="#troc" class="hover:text-sky-600 transition">Troc & Échange</a>
-                <a href="#world-digital" class="hover:text-sky-600 transition">World Digital</a>
+                <a href="#shopify-builder" class="hover:text-sky-600 transition">Fonctionnalités</a>
                 <a href="#tarifs" class="hover:text-sky-600 transition">Tarifs</a>
             </nav>
             <div class="flex items-center space-x-4">
                 <a href="#" class="hidden sm:inline-block text-sm font-medium text-slate-700 hover:text-sky-600 transition">Connexion</a>
-                <a href="#" class="bg-shopify-green hover:bg-shopify-darkGreen text-white px-5 py-2.5 rounded-xl text-sm font-semibold shadow-lg shadow-shopify-green/20 transition transform hover:-translate-y-0.5">Créer ma boutique</a>
+                <a href="#shopify-builder" class="bg-shopify-green hover:bg-shopify-darkGreen text-white px-5 py-2.5 rounded-xl text-sm font-medium shadow-sm transition">Créer ma boutique</a>
             </div>
         </div>
     </header>
 
     <!-- HERO SECTION -->
     <section id="accueil" class="dreamy-bg py-20 lg:py-32">
-        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
             <div class="space-y-6">
-                <div class="inline-flex items-center space-x-2 bg-white/90 border border-iceBlue-300 px-4 py-1.5 rounded-full text-xs font-semibold text-sky-800 shadow-sm">
+                <div class="inline-flex items-center space-x-2 bg-white/90 border border-iceBlue-300 px-4 py-1.5 rounded-full shadow-sm">
                     <span class="w-2 h-2 rounded-full bg-shopify-green animate-pulse"></span>
-                    <span>La puissance de Shopify, l'intelligence du Troc en plus</span>
+                    <span class="text-xs font-semibold text-slate-700">La puissance de Shopify, l'intelligence du Troc en plus</span>
                 </div>
                 <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-slate-900 leading-tight">
                     Lancez votre boutique en ligne style <span class="text-shopify-green">Shopify</span> avec Dropdilecte.
                 </h1>
                 <p class="text-lg text-slate-600 max-w-xl">
-                    Bénéficiez d'un créateur de boutique ultra-rapide, d'un espace World Digital immersif, d'un système de troc intelligent et d'une intégration Supabase robuste pour propulser votre business.
+                    Bénéficiez d'un créateur de boutique ultra-rapide, d'un espace World Digital immersif, d'un système de troc et de réseaux de revendeurs intégrés.
                 </p>
                 <div class="flex flex-col sm:flex-row items-stretch sm:items-center space-y-3 sm:space-y-0 sm:space-x-4 pt-4">
-                    <a href="#" class="bg-shopify-green hover:bg-shopify-darkGreen text-white text-center px-8 py-4 rounded-xl font-medium shadow-xl shadow-shopify-green/20 transition">Créer ma boutique gratuite</a>
-                    <a href="#shopify-builder" class="glass-card hover:bg-white text-slate-700 text-center px-8 py-4 rounded-xl font-medium border border-iceBlue-300 transition">Voir la démo</a>
+                    <a href="#" class="bg-shopify-green hover:bg-shopify-darkGreen text-white text-center px-8 py-4 rounded-xl font-semibold shadow-lg shadow-shopify-green/20 transition">Démarrer gratuitement</a>
+                    <a href="#shopify-builder" class="glass-card hover:bg-white text-slate-700 text-center px-8 py-4 rounded-xl font-semibold transition">Découvrir le builder</a>
                 </div>
             </div>
-            
+
             <div class="relative flex justify-center">
                 <div class="absolute -top-10 -left-10 w-72 h-72 bg-sky-300/30 rounded-full blur-3xl"></div>
                 <div class="absolute -bottom-10 -right-10 w-72 h-72 bg-emerald-300/20 rounded-full blur-3xl"></div>
-                
-                <div class="glass-card p-6 rounded-3xl shadow-2xl border border-white/90 w-full max-w-md relative z-10 space-y-4">
+                <div class="glass-card p-6 rounded-3xl shadow-2xl border-white/90 w-full max-w-md relative z-10 space-y-6">
                     <div class="flex justify-between items-center pb-4 border-b border-slate-100">
                         <span class="font-bold text-slate-800 flex items-center gap-2">
                             <span class="w-3 h-3 rounded-full bg-shopify-green"></span>
                             Tableau de bord Vendeur
                         </span>
-                        <span class="text-xs bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full font-medium">Prêt pour Supabase</span>
+                        <span class="text-xs bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full font-medium">Prêt pour la vente</span>
                     </div>
                     <div class="space-y-3">
                         <div class="bg-white/80 p-4 rounded-2xl border border-sky-100 text-center text-slate-500 text-sm">
@@ -121,24 +118,24 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
             <div class="text-center max-w-2xl mx-auto space-y-3">
                 <h3 class="text-shopify-green font-semibold text-sm uppercase tracking-wider">Simplicité & Performance</h3>
-                <h2 class="text-3xl font-extrabold text-slate-900">Tout ce que vous aimez chez Shopify, avec les avantages exclusifs Dropdilecte.</h2>
+                <h2 class="text-3xl font-extrabold text-slate-900">Tout ce que vous aimez chez Shopify, avec les avantages en plus.</h2>
             </div>
-            
+
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <div class="p-8 rounded-3xl bg-iceBlue-50/60 border border-iceBlue-100 hover:shadow-lg transition">
-                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-shopify-green flex items-center justify-center font-bold text-xl mb-6">🛍️</div>
-                    <h3 class="text-xl font-bold text-slate-900 mb-2">Constructeur de Boutique Pro</h3>
-                    <p class="text-slate-600 text-sm">Gérez vos produits, thèmes et collections facilement grâce à une interface ergonomique inspirée des meilleurs standards du e-commerce (style Shopify).</p>
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-shopify-green flex items-center justify-center font-bold text-xl mb-4">🛍️</div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-2">Constructeur de Boutique Pro</h3>
+                    <p class="text-slate-600 text-sm">Gérez vos produits, thèmes et collections facilement grâce à une interface fluide et rapide.</p>
                 </div>
                 <div class="p-8 rounded-3xl bg-iceBlue-50/60 border border-iceBlue-100 hover:shadow-lg transition">
-                    <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center font-bold text-xl mb-6">🔄</div>
-                    <h3 class="text-xl font-bold text-slate-900 mb-2">Troc & Barter Intelligent</h3>
-                    <p class="text-slate-600 text-sm">Permettez à vos clients d'échanger des articles ou des appareils d'occasion contre vos produits neufs en payant uniquement la différence en espèces.</p>
+                    <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center font-bold text-xl mb-4">🔄</div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-2">Troc & Barter Intelligent</h3>
+                    <p class="text-slate-600 text-sm">Permettez à vos clients d'échanger des articles ou des appareils directement sur votre plateforme.</p>
                 </div>
                 <div class="p-8 rounded-3xl bg-iceBlue-50/60 border border-iceBlue-100 hover:shadow-lg transition">
-                    <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold text-xl mb-6">🌐</div>
-                    <h3 class="text-xl font-bold text-slate-900 mb-2">World Digital Space</h3>
-                    <p class="text-slate-600 text-sm">Exposez vos talents et vos produits à l'échelle internationale grâce à notre espace virtuel immersif et notre géolocalisation en temps réel.</p>
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold text-xl mb-4">🌍</div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-2">World Digital Space</h3>
+                    <p class="text-slate-600 text-sm">Exposez vos talents et vos produits à l'échelle internationale grâce à notre réseau global.</p>
                 </div>
             </div>
         </div>
@@ -155,6 +152,13 @@
         </div>
     </footer>
 
+    <!-- Script d'initialisation Supabase -->
+    <script>
+        const SUPABASE_URL = 'https://jktvujyhoocjwjnnlosi.supabase.co';
+        const SUPABASE_ANON_KEY = 'sb_publishable_Gmo7BsCyhO7zCG1mjRkFXw_l62NDC1p';
+        const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    </script>
 </body>
 </html>
+
 
